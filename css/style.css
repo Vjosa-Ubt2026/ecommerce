@@ -48,3 +48,5 @@ aside { flex: 0 0 200px; background: #f5f5f5; padding: 18px; }
 .form-message { color: #245c36; margin: 0; }
 .form-message.error { color: #a3154a; }
 textarea { font: inherit; width: 100%; padding: 10px; }
+details { padding: 16px; border-bottom: 1px solid #ddd; }
+summary { cursor: pointer; }
