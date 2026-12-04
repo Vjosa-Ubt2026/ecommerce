@@ -1,2 +1,37 @@
 <!DOCTYPE html>
-<html lang="en"></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login | GLOWING</title>
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="top">GLOWING · Cosmetics &amp; skincare</div>
+        <div class="header-inner">
+            <a href="index.html"><img class="logo" src="images/logo.png" alt="Glowing Glam"></a>
+            <span class="tagline">Discover your everyday glow</span>
+            <a class="cart" href="cart.html">Bag: <span id="cart-count">0</span></a>
+        </div>
+        <form class="search-bar" action="search-result.html"><input name="q" aria-label="Search products" placeholder="Search products" required><button>Search</button></form>
+        <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Login</a><a href="register.html">Register</a><a href="dashboard.html">Account</a><a href="cart.html">Cart</a></nav>
+    </header>
+    <main>
+        <section class="banner"><h1>Login</h1></section>
+        <section class="form-section"><h2>Customer login</h2><form class="demo-form" id="login-form">
+            <label for="email">Email *</label><input id="email" type="email" required autocomplete="email">
+            <label for="password">Password *</label><div class="password-row"><input id="password" type="password" required autocomplete="current-password"><button class="toggle-password" type="button" data-target="password">Show</button></div>
+            <label class="choice"><input type="checkbox"> Remember me (demo)</label>
+            <button type="submit">Login</button><p class="form-message" role="status"></p>
+            <p>New customer? <a href="register.html">Register here</a></p>
+        </form></section>
+    <p class="center"><a href="forget-password.html">Forgot password?</a> · <a href="dashboard.html">Demo account</a></p></main>
+    <footer>
+        <div><strong>GLOWING</strong><p>Cosmetics &amp; skincare</p></div>
+        <div><a href="about.html">About Us</a><p>Educational storefront demo</p></div>
+        <p>&copy; 2026 GLOWING</p>
+    </footer>
+</body>
+</html>
