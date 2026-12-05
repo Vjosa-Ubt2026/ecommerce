@@ -50,3 +50,7 @@ aside { flex: 0 0 200px; background: #f5f5f5; padding: 18px; }
 textarea { font: inherit; width: 100%; padding: 10px; }
 details { padding: 16px; border-bottom: 1px solid #ddd; }
 summary { cursor: pointer; }
+.password-row { display: flex; gap: 8px; }
+.password-row input { min-width: 0; }
+.choice { display: flex; gap: 8px; align-items: center; }
+fieldset { border: 1px solid #ddd; }
