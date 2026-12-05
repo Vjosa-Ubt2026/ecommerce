@@ -54,3 +54,6 @@ summary { cursor: pointer; }
 .password-row input { min-width: 0; }
 .choice { display: flex; gap: 8px; align-items: center; }
 fieldset { border: 1px solid #ddd; }
+.account-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+.cart-line { display: flex; gap: 20px; align-items: center; border-bottom: 1px solid #ddd; padding: 15px; }
+.cart-line img { width: 100px; height: 100px; object-fit: contain; }
