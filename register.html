@@ -1,2 +1,43 @@
 <!DOCTYPE html>
-<html lang="en"></html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Register | GLOWING</title>
+    <link rel="icon" href="images/favicon.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div class="top">GLOWING · Cosmetics &amp; skincare</div>
+        <div class="header-inner">
+            <a href="index.html"><img class="logo" src="images/logo.png" alt="Glowing Glam"></a>
+            <span class="tagline">Discover your everyday glow</span>
+            <a class="cart" href="cart.html">Bag: <span id="cart-count">0</span></a>
+        </div>
+        <form class="search-bar" action="search-result.html"><input name="q" aria-label="Search products" placeholder="Search products" required><button>Search</button></form>
+        <nav aria-label="Main navigation"><a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About Us</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="login.html">Login</a><a href="register.html">Register</a><a href="dashboard.html">Account</a><a href="cart.html">Cart</a></nav>
+    </header>
+    <main>
+        <section class="banner"><h1>Register</h1></section>
+        <section class="form-section"><h2>Create an account</h2><form class="demo-form" id="register-form">
+            <label for="name">Full name *</label><input id="name" type="text" required autocomplete="name">
+            <label for="email">Email *</label><input id="email" type="email" required autocomplete="email">
+            <label for="phone">Phone *</label><input id="phone" type="tel" required autocomplete="tel">
+            <label for="country">Country *</label><select id="country" required><option value="">Choose country</option><option>Kosovo</option><option>Albania</option><option>Other</option></select>
+            <label for="city">City *</label><input id="city" type="text" required autocomplete="address-level2">
+            <label for="address">Address *</label><input id="address" type="text" required autocomplete="street-address">
+            <label for="password">Password *</label><div class="password-row"><input id="password" type="password" required minlength="6" autocomplete="new-password"><button class="toggle-password" type="button" data-target="password">Show</button></div>
+            <label for="confirm">Confirm password *</label><div class="password-row"><input id="confirm" type="password" required minlength="6" autocomplete="new-password"><button class="toggle-password" type="button" data-target="confirm">Show</button></div>
+            <fieldset><legend>Preferred category</legend><label class="choice"><input type="radio" name="preference" value="skincare" checked> Skincare</label><label class="choice"><input type="radio" name="preference" value="makeup"> Makeup</label></fieldset>
+            <label class="choice"><input type="checkbox" required> I understand this is a demonstration form.</label>
+            <button type="submit">Register</button><p class="form-message" role="status"></p><p>Already registered? <a href="login.html">Login here</a></p>
+        </form></section>
+    </main>
+    <footer>
+        <div><strong>GLOWING</strong><p>Cosmetics &amp; skincare</p></div>
+        <div><a href="about.html">About Us</a><p>Educational storefront demo</p></div>
+        <p>&copy; 2026 GLOWING</p>
+    </footer>
+</body>
+</html>
