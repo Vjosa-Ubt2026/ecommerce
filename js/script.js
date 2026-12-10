@@ -35,3 +35,24 @@ function card(p) { return `<article class="product"><a href="product.html?id=${p
 const params=new URLSearchParams(location.search);
 const results=document.getElementById('search-results'); if(results){const q=params.get('q')||'';document.getElementById('search-label').textContent='Search by: '+q;results.innerHTML=catalog.filter(p=>(p.name+' '+p.category).toLowerCase().includes(q.toLowerCase())).map(card).join('')||'<p>No matching products.</p>';}
 const cats=document.getElementById('category-results'); if(cats){const q=params.get('category');cats.innerHTML=catalog.filter(p=>!q||p.category===q).map(card).join('');}
+// Forms validate locally only; no real account is created.
+document.querySelectorAll('.demo-form:not(#checkout-form)').forEach(function(form) {
+    form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        const message = form.querySelector('.form-message');
+        if (!message) return;
+        const confirm = form.querySelector('#confirm');
+        if (confirm && confirm.value !== form.querySelector('#password').value) {
+            message.textContent = 'Passwords do not match.';
+            message.classList.add('error');
+            return;
+        }
+        message.classList.remove('error');
+        message.textContent = 'Form validated successfully. Demo only; no data was saved.';
+        form.reset();
+        form.querySelectorAll('.toggle-password').forEach(function(button) {
+            document.getElementById(button.dataset.target).type = 'password';
+            button.textContent = 'Show';
+        });
+    });
+});
