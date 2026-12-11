@@ -52,13 +52,13 @@ document.querySelectorAll('.demo-form:not(#checkout-form)').forEach(function(for
         form.reset();
         form.querySelectorAll('.toggle-password').forEach(function(button) {
             document.getElementById(button.dataset.target).type = 'password';
-
             button.textContent = 'Show';
         });
     });
 });
+
 // Product details and related products.
-const detail=document.getElementById('product-detail'); if(detail){const p=catalog.find(p=>p.id===params.get('id')); detail.innerHTML=p?`<article class="about"><img src="${p.image}" alt="${p.name}"><div><h2>${p.name}</h2><p>${p.category}</p><p>${money(p.price)}</p><button class="add" data-id="${p.id}">Add to Bag</button></div></article>`:'<p>Product not found.</p>'; document.getElementById('related').innerHTML=catalog.filter(x=>p&&x.id!==p.id&&x.category===p.category).map(card).join('');}
+const detail=document.getElementById('product-detail'); if(detail){const p=catalog.find(p=>p.id===params.get('id')); detail.innerHTML=p?`<article class="about"><img src="${p.image}" alt="${p.name}"><div><h2>${p.name}</h2><p>${p.category}</p><p>${money(p.price)}</p><button class="add" data-id="${p.id}">Add to Bag</button></div></article>`:'<p>Product not found.</p>'; document.getElementById('related').innerHTML=catalog.filter(x=>p&&x.id!==p.id&&x.category===p.category).map(card).join('')||'<p>No related products available.</p>';}
 
 // Shopping cart and local storage.
 function read(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch(e) { return fallback; } }
