@@ -52,7 +52,53 @@ document.querySelectorAll('.demo-form:not(#checkout-form)').forEach(function(for
         form.reset();
         form.querySelectorAll('.toggle-password').forEach(function(button) {
             document.getElementById(button.dataset.target).type = 'password';
+
             button.textContent = 'Show';
         });
     });
 });
+// Product details and related products.
+const detail=document.getElementById('product-detail'); if(detail){const p=catalog.find(p=>p.id===params.get('id')); detail.innerHTML=p?`<article class="about"><img src="${p.image}" alt="${p.name}"><div><h2>${p.name}</h2><p>${p.category}</p><p>${money(p.price)}</p><button class="add" data-id="${p.id}">Add to Bag</button></div></article>`:'<p>Product not found.</p>'; document.getElementById('related').innerHTML=catalog.filter(x=>p&&x.id!==p.id&&x.category===p.category).map(card).join('');}
+
+// Shopping cart and local storage.
+function read(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch(e) { return fallback; } }
+function save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch(e) {} }
+let bag = read('glowing-cart-v2', {});
+function updateCount() { const count=document.getElementById('cart-count'); if(count) count.textContent=Object.values(bag).reduce((a,b)=>a+b,0); }
+function add(id) { if(!catalog.some(p=>p.id===id)) return; bag[id]=(bag[id]||0)+1; save('glowing-cart-v2',bag); updateCount(); }
+function total() { return catalog.reduce((sum,p)=>sum+p.price*(bag[p.id]||0),0); }
+function renderCart() { const el=document.getElementById('cart-items'); if(!el)return; const items=catalog.filter(p=>bag[p.id]); el.innerHTML=items.length?items.map(p=>`<article class="cart-line"><img src="${p.image}" alt="${p.name}"><div><h3>${p.name}</h3><p>${money(p.price)} × ${bag[p.id]} = ${money(p.price*bag[p.id])}</p><button data-change="-1" data-id="${p.id}" aria-label="Decrease quantity">−</button> <button data-change="1" data-id="${p.id}" aria-label="Increase quantity">+</button> <button data-remove="${p.id}">Remove</button></div></article>`).join('')+`<h2>Total: ${money(total())}</h2>`:'<p>Cart is empty. Add products to view them here.</p>'; }
+
+document.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    if(b.classList.contains('add')){
+        const a=b.closest('.product');
+        const p=a&&catalog.find(p=>a.querySelector('img')?.getAttribute('src')===p.image);
+        const id=b.dataset.id||p?.id;
+        if(!id)return;
+        add(id);
+        b.textContent='Added to Bag';
+    }
+    if(b.dataset.change){
+        const id=b.dataset.id;
+        bag[id]=Math.max(0,(bag[id]||0)+Number(b.dataset.change));
+        if(!bag[id])delete bag[id];
+        save('glowing-cart-v2',bag);
+        updateCount();
+        renderCart();
+    }
+    if(b.dataset.remove){
+        delete bag[b.dataset.remove];
+        save('glowing-cart-v2',bag);
+        updateCount();
+        renderCart();
+    }
+});
+
+// Demo checkout and order history.
+const checkout=document.getElementById('checkout-form'); if(checkout){document.getElementById('checkout-items').textContent='Order total: '+money(total());checkout.addEventListener('submit',e=>{e.preventDefault();if(!total()){document.getElementById('checkout-message').textContent='Your bag is empty.';return;}const orders=read('glowing-orders',[]);orders.push({date:new Date().toLocaleDateString(),total:total(),items:Object.values(bag).reduce((a,b)=>a+b,0)});save('glowing-orders',orders);bag={};save('glowing-cart-v2',bag);location.href='payment_success.html';});}
+const historyElement=document.getElementById('order-history'); if(historyElement){const orders=read('glowing-orders',[]);historyElement.innerHTML=orders.map(o=>`<p>${o.date} — ${o.items} items — ${money(o.total)} (demo)</p>`).join('')||'<p>No demo orders yet.</p>';}
+
+updateCount();
+renderCart();
